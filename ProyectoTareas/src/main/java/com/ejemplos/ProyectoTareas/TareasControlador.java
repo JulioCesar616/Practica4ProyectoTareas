@@ -1,24 +1,32 @@
 package com.ejemplos.ProyectoTareas;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import org.springframework.context.ApplicationContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
 @Component
 public class TareasControlador {
+    @Autowired
+    private ApplicationContext applicationContext;
     public Button BtnGuardar;
+    public Button btnRegresar;
 
 
     @Autowired
@@ -66,7 +74,7 @@ public class TareasControlador {
     txtFldTitulo.requestFocus();
     BtnNTarea.setDisable(true);
     BtnModificar.setDisable(true);
-    BtnGuardar.setDisable(true);
+    BtnGuardar.setDisable(false);
     BtnEliminar.setDisable(true);
     }
     @FXML
@@ -77,9 +85,8 @@ public class TareasControlador {
     }
     @FXML
     public void onActionBtnSalir(ActionEvent actionEvent) {
-    Stage stage = (Stage)((Node) actionEvent.getSource()).getScene().getWindow();
-        WindowEvent closeEvent = new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST);
-        stage.fireEvent(closeEvent);
+    if(confirmarSalida());
+        Platform.exit();
     }
     @FXML
     public void onActionBtnGuardar(ActionEvent actionEvent) {
@@ -93,7 +100,7 @@ public class TareasControlador {
             Alert alerta = new Alert(Alert.AlertType.WARNING);
             alerta.setTitle("Aviso");
             alerta.setHeaderText(null);
-            alerta.setContentText("Porfavor presiona crear 'Nueva tarea' o selecciona una tarea antes de guardar");
+            alerta.setContentText("Por favor presiona crear 'Nueva tarea' o selecciona una tarea antes de guardar");
             alerta.showAndWait();
             return;
         }
@@ -174,7 +181,7 @@ public class TareasControlador {
           txtArDescripcion.setText(newValue.getDescripcion());// Mostrar el titulo de la tarea seleccionada en el textField
           chkBxRealizada.setAllowIndeterminate(false);
           chkBxRealizada.setIndeterminate(false);
-          //El error en .getRealizada era debido a que en la clase Tarea, estaba escrito como isRealizada()
+          //El error en.getRealizada era debido a que en la clase Tarea, estaba escrito como isRealizada()
           chkBxRealizada.setSelected(newValue.getRealizada());//Mostrar el estado de realizada de la tarea
           txtFldTitulo.setDisable(true);
           txtArDescripcion.setDisable(true);
@@ -195,6 +202,14 @@ public class TareasControlador {
               }
               }
       );
+        Platform.runLater(()->{
+            //Pregunta sobre la escena a la que pertenece
+            //Stage es el escenario donde se coloca la escena
+            Stage stage = (Stage)BtnSalir.getScene().getWindow();
+            // Este evento se invocará cada que se quiera cerrar la ventana
+            //:: Indica que se va a referir a la acción
+            stage.setOnCloseRequest(this::cerrarFormulario);
+        });
     }
     private boolean confirmarAccion(String pregunta){
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -219,5 +234,58 @@ public class TareasControlador {
         }
         else
             lstVwListaDeTareas.getSelectionModel().clearSelection();
+    }
+    public boolean confirmarSalida(){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Salir");
+        /**
+         * Null, puede referirse a que se desconoce o no hay
+         * nombre en esa cadena
+         */
+        alert.setHeaderText(null);
+        alert.setContentText("¿Estas seguro que quieres salir?");
+        /**
+         * Clases párame trisadas
+         */
+        Optional<ButtonType> resp = alert.showAndWait();
+        /**
+         *  res. Present regresa un valor verdadero si el usuario da clic a uno de los botones
+         */
+        return resp.isPresent() && resp.get() == ButtonType.OK;
+    }
+    private void cerrarFormulario(WindowEvent windowEvent){
+        //! Significa "NO"
+        if(!confirmarSalida())
+            windowEvent.consume();
+
+    }
+
+    /**
+     * Función que hara el botón de regresar al ser presionado
+     * @param actionEvent
+     */
+    public void onActionBtnRegresar(ActionEvent actionEvent) {
+        /*
+        FXMLLoader se configura con loader.setControllerFactory
+        una vez que es cargada la vista de inicio
+        se llama a actualizarResumenPendientes sobre el controlador obtenido
+        esto antes de cambiar la escena en stage.
+         */
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/VistaInicio.fxml"));
+            loader.setControllerFactory(applicationContext::getBean);
+            Parent root = loader.load();
+
+            InicioControlador inicioControlador = loader.getController();
+            if (inicioControlador != null){
+                inicioControlador.actualizarResumenPendientes();
+            }
+
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e){
+            e.printStackTrace();
+        }
     }
 }
