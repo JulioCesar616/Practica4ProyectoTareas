@@ -12,43 +12,44 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<GridPane hgap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="358.0" prefWidth="621.0" vgap="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplos.ProyectoTareas.TareasControlador">
-  <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-  </columnConstraints>
-  <rowConstraints>
-    <RowConstraints maxHeight="260.79999389648435" minHeight="10.0" prefHeight="205.6000274658203" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="222.19997253417966" minHeight="10.0" prefHeight="222.19997253417966" vgrow="SOMETIMES" />
-      <RowConstraints />
-  </rowConstraints>
-   <children>
-      <ListView fx:id="lstVwListaDeTareas" prefHeight="200.0" prefWidth="201.0" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS">
-         <GridPane.margin>
-            <Insets bottom="35.0" left="15.0" right="10.0" top="35.0" />
-         </GridPane.margin>
-      </ListView>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowSpan="3">
-         <children>
-            <Label text="Titulo de Tareas" />
-            <TextField fx:id="txtFldTitulo" alignment="CENTER" />
-            <Label text="Descripcion de la tarea" />
-            <TextArea fx:id="txtArDescripcion" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
-            <CheckBox fx:id="chkBxRealizada" mnemonicParsing="false" text="Realizada" />
-         </children>
-      </VBox>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="2" GridPane.rowSpan="2">
-         <children>
-            <Button fx:id="BtnNTarea" mnemonicParsing="false" onAction="#onActionBtnNuevaTarea" prefHeight="26.0" prefWidth="190.0" text="Nueva tarea" />
-            <Button fx:id="BtnModificar" mnemonicParsing="false" onAction="#onActionBtnModificar" prefHeight="26.0" prefWidth="193.0" text="Modificar" />
-            <Button fx:id="BtnEliminar" mnemonicParsing="false" onAction="#onActionBtnEliminar" prefHeight="26.0" prefWidth="191.0" text="Eliminar" />
-            <Button fx:id="BtnGuardar" mnemonicParsing="false" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="199.0" text="Guardar" />
-            <Button fx:id="BtnSalir" mnemonicParsing="false" onAction="#onActionBtnSalir" prefHeight="26.0" prefWidth="195.0" text="Salir" />
-         </children>
-      </VBox>
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<GridPane hgap="10.0" prefHeight="358.0" prefWidth="621.0" vgap="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplos.ProyectoTareas.TareasControlador">
+    <columnConstraints>
+        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints minHeight="10.0" prefHeight="205.0" vgrow="ALWAYS" />
+        <RowConstraints minHeight="10.0" prefHeight="222.0" vgrow="ALWAYS" />
+        <RowConstraints vgrow="SOMETIMES" />
+    </rowConstraints>
+    <children>
+        <ListView fx:id="lstVwListaDeTareas" maxHeight="Infinity" maxWidth="Infinity" prefHeight="200.0" prefWidth="201.0" GridPane.hgrow="ALWAYS" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS">
+            <GridPane.margin>
+                <Insets bottom="35.0" left="15.0" right="10.0" top="35.0" />
+            </GridPane.margin>
+        </ListView>
+        <VBox maxHeight="Infinity" maxWidth="Infinity" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS">
+            <children>
+                <Label text="Titulo de Tareas" />
+                <TextField fx:id="txtFldTitulo" alignment="CENTER" maxWidth="Infinity" />
+                <Label text="Descripcion de la tarea" />
+                <TextArea fx:id="txtArDescripcion" maxHeight="Infinity" maxWidth="Infinity" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+                <CheckBox fx:id="chkBxRealizada" mnemonicParsing="false" text="Realizada" />
+            </children>
+        </VBox>
+        <VBox maxHeight="Infinity" maxWidth="Infinity" prefHeight="200.0" prefWidth="100.0" spacing="25.0" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS">
+            <children>
+                <Button fx:id="BtnNTarea" maxWidth="Infinity" mnemonicParsing="false" onAction="#onActionBtnNuevaTarea" prefHeight="26.0" text="Nueva tarea" />
+                <Button fx:id="BtnModificar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onActionBtnModificar" prefHeight="26.0" text="Modificar" />
+                <Button fx:id="BtnEliminar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onActionBtnEliminar" prefHeight="26.0" text="Eliminar" />
+                <Button fx:id="BtnGuardar" maxWidth="Infinity" mnemonicParsing="false" onAction="#onActionBtnGuardar" prefHeight="26.0" text="Guardar" />
+            <Button fx:id="btnRegresar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRegresar" prefHeight="26.0" text="Regresar" />
+                <Button fx:id="BtnSalir" maxWidth="Infinity" mnemonicParsing="false" onAction="#onActionBtnSalir" prefHeight="26.0" text="Salir" />
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
 </GridPane>
