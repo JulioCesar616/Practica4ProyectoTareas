@@ -37,3 +37,12 @@ build/
 *.lock.db
 .DS_Store
 Thumbs.db
+
+#Base de datos local H2 (Evita subir datos de las pruebas locales)
+data/
+*.mv.db
+*.trace.db
+
+#Archivos del sistema operativo
+.DS_Store
+Thumbs.db
